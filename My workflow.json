@@ -1,0 +1,153 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job Application form",
+        "formDescription": "A hiring application portal.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your name?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is your Email ID?",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Applied for",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI Enginner"
+                  },
+                  {
+                    "option": "LLM Engineer"
+                  },
+                  {
+                    "option": "Machine Learning Engineer"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4a1e523e-2f99-49b0-972c-69cf56445dd8",
+      "name": "On form submission",
+      "webhookId": "345f7f8e-5d6d-495f-b993-b7e6df86f2db"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1FW-H03dpZTH2HbHW37D1UcmI0rLMtQvB4BsTgI2gW5M",
+          "mode": "list",
+          "cachedResultName": "Hiring Applicants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FW-H03dpZTH2HbHW37D1UcmI0rLMtQvB4BsTgI2gW5M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FW-H03dpZTH2HbHW37D1UcmI0rLMtQvB4BsTgI2gW5M/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $json['What is your name?'] }}",
+            "Email": "={{ $json['What is your Email ID?'] }}",
+            "Applied For": "={{ $json['Job Applied for'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Applied For",
+              "displayName": "Applied For",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4d80bf91-2c00-4a3a-b824-4aa4c2f82f62",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EwRA7SuNPzpd670y",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5fd555ce-ca51-4579-b677-e24aa64033df",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6f41aefd66be5f48be3cfd69eb958a028e2eec5594bda8529dee4fbe5c4caba5"
+  },
+  "nodeGroups": [],
+  "id": "03tMlT6ZgsgTZQvY",
+  "tags": []
+}
